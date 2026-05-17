@@ -7,6 +7,21 @@ import { Link as LinkIcon, Rocket, PenTool, Edit, ArrowRight, CheckCircle } from
 
 const serviceDetails = [
     {
+        id: "guest-posts",
+        title: "Premium Guest Posts",
+        tagline: "Authority through content",
+        desc: "We write and publish high-quality, human-written content on strictly vetted sites in your niche. We handle the entire process from ideation and outreach to writing and publication.",
+        icon: <PenTool size={40} className="text-purple-600" />,
+        features: [
+            "100% Human-Written Content",
+            "Strictly Vetted Websites (Zero PBNs)",
+            "DoFollow Contextual Links",
+            "Full Outreach Management"
+        ],
+        benefits: "The gold standard for safe, white-hat link building. Great for establishing topical authority and brand awareness.",
+        color: "bg-purple-50 text-purple-600 border-purple-200"
+    },
+    {
         id: "link-insertions",
         title: "Link Insertions (Niche Edits)",
         tagline: "The fastest way to pass authority",
@@ -35,22 +50,8 @@ const serviceDetails = [
         ],
         benefits: "Ideal for B2B software companies looking to dominate high-intent keywords and drive qualified referral traffic.",
         color: "bg-green-50 text-green-600 border-green-200"
-    },
-    {
-        id: "guest-posts",
-        title: "Premium Guest Posts",
-        tagline: "Authority through content",
-        desc: "We write and publish high-quality, human-written content on strictly vetted sites in your niche. We handle the entire process from ideation and outreach to writing and publication.",
-        icon: <PenTool size={40} className="text-purple-600" />,
-        features: [
-            "100% Human-Written Content",
-            "Strictly Vetted Websites (Zero PBNs)",
-            "DoFollow Contextual Links",
-            "Full Outreach Management"
-        ],
-        benefits: "The gold standard for safe, white-hat link building. Great for establishing topical authority and brand awareness.",
-        color: "bg-purple-50 text-purple-600 border-purple-200"
     }
+
 ];
 
 export default function ServicesPage() {
@@ -68,8 +69,8 @@ export default function ServicesPage() {
 
                 <div className="space-y-16 lg:space-y-24">
                     {serviceDetails.map((service, index) => (
-                        <div 
-                            key={service.id} 
+                        <div
+                            key={service.id}
                             id={service.id}
                             className={`flex flex-col ${index % 2 !== 0 ? 'lg:flex-row-reverse' : 'lg:flex-row'} gap-10 lg:gap-16 items-center bg-white p-8 md:p-12 rounded-3xl shadow-sm border border-[var(--color-border-light)]`}
                         >
@@ -86,10 +87,10 @@ export default function ServicesPage() {
                                 <p className="text-[var(--color-text-muted)] text-lg leading-relaxed mb-8">
                                     {service.desc}
                                 </p>
-                                
+
                                 <div className="bg-[var(--color-bg-light)] p-6 rounded-xl mb-8 border border-[var(--color-border-light)]">
                                     <h4 className="font-bold text-[var(--color-text-dark)] mb-4 flex items-center gap-2">
-                                        <ArrowRight size={18} className="text-[var(--color-accent)]" /> 
+                                        <ArrowRight size={18} className="text-[var(--color-accent)]" />
                                         Why choose this?
                                     </h4>
                                     <p className="text-[var(--color-text-muted)] text-sm leading-relaxed">

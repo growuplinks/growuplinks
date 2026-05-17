@@ -92,8 +92,18 @@ export default function Footer() {
                 <div className="pt-8 flex flex-col items-center justify-center gap-4 text-sm text-[var(--color-text-muted)] text-center">
                     <p>© {new Date().getFullYear()} GrowUpLinks. All rights reserved.</p>
                     <div className="flex gap-6 justify-center">
-                        <Link to="/privacy-policy" className="hover:text-[var(--color-hover)] transition-colors">Privacy Policy</Link>
-                        <Link to="/terms" className="hover:text-[var(--color-hover)] transition-colors">Terms of Service</Link>
+                        <Link
+                            to="/privacy-policy"
+                            className="text-white/60 hover:text-[var(--color-button)] transition-colors duration-300"
+                        >
+                            Privacy Policy
+                        </Link>
+                        <Link
+                            to="/terms-conditions"
+                            className="text-white/60 hover:text-[var(--color-button)] transition-colors duration-300"
+                        >
+                            Terms of Service
+                        </Link>
                     </div>
                 </div>
             </Container>

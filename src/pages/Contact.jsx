@@ -86,6 +86,15 @@ ${formData.message}
         const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
         window.open(whatsappUrl, "_blank");
+
+        setFormData({
+            firstName: "",
+            lastName: "",
+            email: "",
+            website: "",
+            service: "",
+            message: "",
+        });
     };
 
     return (
@@ -125,7 +134,7 @@ ${formData.message}
                                     </div>
                                     <div>
                                         <p className="text-sm font-semibold text-[var(--color-text-muted)] uppercase tracking-wider mb-1">WhatsApp</p>
-                                        <a href="https://wa.me/917092030496" className="text-[var(--color-text-dark)] font-medium hover:text-[var(--color-primary)] transition-colors">+91 70920 30496</a>
+                                        <a href="https://wa.me/917092030496" target="_blank" rel="noopener noreferrer" className="text-[var(--color-text-dark)] font-medium hover:text-[var(--color-primary)] transition-colors">+91 70920 30496</a>
                                     </div>
                                 </div>
                                 <div className="flex items-start gap-4">
@@ -224,11 +233,12 @@ ${formData.message}
                                         <option value="" disabled>
                                             Select a service
                                         </option>
+                                        <option value="Guest Posts">Guest Posts</option>
                                         <option value="Link Insertions / Niche Edits">
                                             Link Insertions / Niche Edits
                                         </option>
                                         <option value="SaaS Backlinks">SaaS Backlinks</option>
-                                        <option value="Guest Posts">Guest Posts</option>
+
                                         <option value="Not Sure / Other">Not Sure / Other</option>
                                     </select>
                                     {errors.service && (

@@ -7,6 +7,8 @@ import Contact from './pages/Contact';
 import ServicesPage from './pages/Services';
 import Pricing from './pages/Pricing';
 import About from './pages/About';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsConditions from './pages/TermsConditions';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -40,8 +42,8 @@ export default function App() {
           <Route path="contact" element={<Contact />} />
           <Route path="blog" element={<PlaceholderPage title="Blog" />} />
           <Route path="pricing" element={<Pricing />} />
-          <Route path="privacy-policy" element={<PlaceholderPage title="Privacy Policy" />} />
-          <Route path="terms" element={<PlaceholderPage title="Terms & Conditions" />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/terms-conditions" element={<TermsConditions />} />
           <Route path="*" element={<PlaceholderPage title="404 - Page Not Found" />} />
         </Route>
       </Routes>
