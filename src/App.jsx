@@ -5,6 +5,8 @@ import Layout from './components/layout/Layout';
 import Home from './pages/Home';
 import Contact from './pages/Contact';
 import ServicesPage from './pages/Services';
+import Pricing from './pages/Pricing';
+import About from './pages/About';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -31,13 +33,13 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="about" element={<PlaceholderPage title="About Us" />} />
+          <Route path="about" element={<About />} />
           <Route path="services" element={<ServicesPage />} />
           <Route path="services/link-insertions" element={<ServicesPage />} />
           <Route path="services/saas-backlinks" element={<ServicesPage />} />
           <Route path="contact" element={<Contact />} />
           <Route path="blog" element={<PlaceholderPage title="Blog" />} />
-          <Route path="pricing" element={<PlaceholderPage title="Pricing" />} />
+          <Route path="pricing" element={<Pricing />} />
           <Route path="privacy-policy" element={<PlaceholderPage title="Privacy Policy" />} />
           <Route path="terms" element={<PlaceholderPage title="Terms & Conditions" />} />
           <Route path="*" element={<PlaceholderPage title="404 - Page Not Found" />} />

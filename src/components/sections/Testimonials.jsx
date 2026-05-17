@@ -8,9 +8,9 @@ import SectionHeading from '../ui/SectionHeading';
 
 export default function Testimonials() {
     return (
-        <section className="py-24 bg-white relative overflow-hidden">
+        <section className="py-16 md:py-20 lg:py-24 bg-white relative overflow-hidden">
             {/* Background elements */}
-            <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/3 w-[800px] h-[800px] bg-[var(--color-bg-light)] rounded-full -z-10"></div>
+            <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/3 w-[800px] h-[800px] bg-[var(--color-background)] rounded-full -z-10"></div>
             
             <Container>
                 <SectionHeading 
@@ -27,9 +27,9 @@ export default function Testimonials() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.5, delay: index * 0.1 }}
-                            className="bg-white border border-[var(--color-border-light)] p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 relative"
+                            className="bg-white border border-[var(--color-border)] p-8 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 relative h-full flex flex-col group"
                         >
-                            <Quote size={40} className="text-[var(--color-accent-light)] absolute top-6 right-6" />
+                            <Quote size={40} className="text-[var(--color-background)] absolute top-6 right-6 opacity-80 group-hover:text-[var(--color-button)] transition-colors duration-300" />
                             
                             <div className="flex gap-1 mb-6">
                                 {[...Array(5)].map((_, i) => (
@@ -42,7 +42,7 @@ export default function Testimonials() {
                             </p>
 
                             <div className="flex items-center gap-4 mt-auto">
-                                <div className="w-12 h-12 rounded-full bg-[var(--color-primary)] flex items-center justify-center text-white font-bold text-xl">
+                                <div className="w-12 h-12 rounded-full bg-[var(--color-heading)] flex items-center justify-center text-white font-bold text-xl flex-shrink-0">
                                     {item.name.charAt(0)}
                                 </div>
                                 <div>

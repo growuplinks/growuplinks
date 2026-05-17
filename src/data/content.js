@@ -1,8 +1,8 @@
 // src/data/content.js
 
 export const navLinks = [
+    { name: "About", link: "/about" },
     { name: "Services", link: "/services" },
-    { name: "SaaS Links", link: "/services/saas-backlinks" },
     { name: "Pricing", link: "/pricing" },
     { name: "Contact", link: "/contact" },
 ];
@@ -22,7 +22,7 @@ export const services = [
 
 export const stats = [
     {
-        number: "1700+",
+        number: "3500+",
         text: "Websites Prospected",
     },
     {
@@ -82,17 +82,3 @@ export const problems = [
     "Waste of SEO budget",
 ];
 
-export const trustPoints = [
-    {
-        title: "Value for Money",
-        desc: "Affordable pricing compared to low quality backlink sellers.",
-    },
-    {
-        title: "Link Experts",
-        desc: "Experienced team with proven link building strategies.",
-    },
-    {
-        title: "Premium Support",
-        desc: "Fast and responsive support for every client.",
-    },
-];

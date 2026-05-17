@@ -1,15 +1,18 @@
 // src/components/layout/Navbar.jsx
 import React, { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { navLinks } from "../../data/content";
 import Button from "../ui/Button";
+import logo from "../../assets/images/Grow-logo.png";
 
 export default function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const location = useLocation();
+    const [showAnnouncement, setShowAnnouncement] = useState(true);
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -27,53 +30,74 @@ export default function Navbar() {
     return (
         <>
             {/* Announcement Bar */}
-            <div className="bg-[var(--color-primary)] text-white text-center py-2 text-sm font-medium tracking-wide">
-                <span className="text-[var(--color-accent-light)]">New:</span> Premium SaaS Link Building packages are now available. <Link to="/services/saas-backlinks" className="underline hover:text-[var(--color-accent)] transition-colors ml-1">Learn more</Link>
-            </div>
+            {showAnnouncement && (
+                <div className="relative bg-[#001B3A] text-white text-sm py-2 px-10 text-center">
+                    <span className="font-semibold text-[#00C853]">New:</span>{" "}
+                    Premium SaaS Link Building packages are now available.{" "}
+                    <Link
+                        to="/pricing"
+                        className="underline underline-offset-2 hover:text-[#00E676] transition-colors"
+                    >
+                        Learn more
+                    </Link>
+
+                    <button
+                        type="button"
+                        onClick={() => setShowAnnouncement(false)}
+                        aria-label="Close announcement"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-[#00E676] text-xl leading-none"
+                    >
+                        ×
+                    </button>
+                </div>
+            )}
 
             {/* Navbar */}
-            <header 
-                className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-                    isScrolled ? "bg-white/90 backdrop-blur-md shadow-sm py-3" : "bg-white py-5"
-                }`}
+            <header
+                className={`sticky top-0 z-50 w-full transition-all duration-300 ${isScrolled ? "bg-white/90 backdrop-blur-md shadow-sm py-3" : "bg-white py-4"
+                    }`}
             >
                 <nav className="max-w-7xl mx-auto px-6 md:px-8 xl:px-12 flex items-center justify-between">
                     {/* Logo */}
-                    <Link to="/" className="flex items-center gap-2 group">
-                        <div className="w-8 h-8 rounded-lg bg-[var(--color-primary)] flex items-center justify-center group-hover:bg-[var(--color-accent)] transition-colors duration-300">
-                            <span className="text-white font-bold text-xl leading-none">G</span>
+                    <Link to="/" className="flex items-center gap-3">
+                        <img
+                            src={logo}
+                            alt="GrowUpLinks Logo"
+                            className="h-11 w-auto object-contain"
+                        />
+
+                        <div className="leading-none">
+                            <div className="text-2xl font-bold tracking-tight text-[#002B5B]">
+                                GrowUp<span className="text-[#00C853]">Links</span>
+                            </div>
+
+                            <div className="hidden lg:block mt-1 text-[6px] tracking-[0.22em] uppercase text-[#0F172A]/70 font-semibold">
+                                Smarter Backlinks for Faster SEO Growth
+                            </div>
                         </div>
-                        <span className="text-2xl font-bold text-[var(--color-text-dark)] tracking-tight">
-                            GrowUp<span className="text-[var(--color-accent)]">Links</span>
-                        </span>
                     </Link>
 
                     {/* Desktop Navigation */}
                     <ul className="hidden lg:flex items-center gap-8">
-                        {navLinks.map((item, index) => {
-                            const isActive = location.pathname === item.link;
-                            return (
-                                <li key={index}>
-                                    <Link
-                                        to={item.link}
-                                        className={`text-sm font-medium transition-colors duration-200 ${
-                                            isActive 
-                                            ? "text-[var(--color-accent)]" 
-                                            : "text-[var(--color-text-muted)] hover:text-[var(--color-primary)]"
-                                        }`}
-                                    >
-                                        {item.name}
-                                    </Link>
-                                </li>
-                            );
-                        })}
+                        {navLinks.map((item, index) => (
+                            <li key={index}>
+                                <NavLink
+                                    to={item.link}
+                                    className={({ isActive }) =>
+                                        `text-sm font-medium transition-colors duration-200 ${isActive
+                                            ? "text-[var(--color-button)]"
+                                            : "text-[var(--color-text-muted)] hover:text-[var(--color-heading)]"
+                                        }`
+                                    }
+                                >
+                                    {item.name}
+                                </NavLink>
+                            </li>
+                        ))}
                     </ul>
 
                     {/* Desktop CTA */}
                     <div className="hidden lg:flex items-center gap-4">
-                        <Link to="/contact" className="text-sm font-medium text-[var(--color-text-muted)] hover:text-[var(--color-primary)] transition-colors">
-                            Login
-                        </Link>
                         <Link to="/contact">
                             <Button variant="primary" className="!px-5 !py-2.5 text-sm rounded-full">
                                 Get Started <ChevronRight size={16} className="ml-1" />
@@ -82,7 +106,7 @@ export default function Navbar() {
                     </div>
 
                     {/* Mobile Menu Toggle */}
-                    <button 
+                    <button
                         className="lg:hidden text-[var(--color-text-dark)] p-2 -mr-2"
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                         aria-label="Toggle Menu"
@@ -94,7 +118,7 @@ export default function Navbar() {
                 {/* Mobile Menu */}
                 <AnimatePresence>
                     {mobileMenuOpen && (
-                        <motion.div 
+                        <motion.div
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: "auto" }}
                             exit={{ opacity: 0, height: 0 }}
@@ -102,21 +126,22 @@ export default function Navbar() {
                         >
                             <div className="px-6 py-4 flex flex-col gap-4">
                                 {navLinks.map((item, index) => (
-                                    <Link
+                                    <NavLink
                                         key={index}
                                         to={item.link}
-                                        className="text-base font-medium text-[var(--color-text-dark)] py-2 border-b border-[var(--color-border-light)]"
+                                        onClick={() => setMobileMenuOpen(false)}
+                                        className={({ isActive }) =>
+                                            `text-base font-medium py-2 border-b border-[var(--color-border)] ${isActive
+                                                ? "text-[var(--color-button)]"
+                                                : "text-[var(--color-text-dark)]"
+                                            }`
+                                        }
                                     >
                                         {item.name}
-                                    </Link>
+                                    </NavLink>
                                 ))}
                                 <div className="flex flex-col gap-3 mt-4">
-                                    <Link to="/contact">
-                                        <Button variant="outline" className="w-full justify-center">
-                                            Login
-                                        </Button>
-                                    </Link>
-                                    <Link to="/contact">
+                                    <Link to="/contact" onClick={() => setMobileMenuOpen(false)}>
                                         <Button variant="primary" className="w-full justify-center">
                                             Get Started
                                         </Button>

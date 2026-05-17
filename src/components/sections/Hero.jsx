@@ -6,10 +6,11 @@ import { CheckCircle, ArrowRight } from 'lucide-react';
 import Container from '../ui/Container';
 import Button from '../ui/Button';
 import Badge from '../ui/Badge';
+import heroImage from '../../assets/images/hero-image.png';
 
 export default function Hero() {
     return (
-        <section className="relative overflow-hidden bg-[var(--color-bg-light)] pt-20 pb-28 lg:pt-28 lg:pb-36">
+        <section className="relative overflow-hidden bg-[var(--color-background)] pt-8 pb-16 md:pt-10 md:pb-20 lg:pt-12 lg:pb-24">
             {/* Background elements */}
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
                 <div className="absolute -top-24 -right-24 w-96 h-96 bg-[var(--color-accent-light)] rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
@@ -18,8 +19,8 @@ export default function Hero() {
 
             <Container className="relative z-10">
                 <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-                    
-                    <motion.div 
+
+                    <motion.div
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, ease: "easeOut" }}
@@ -28,9 +29,9 @@ export default function Hero() {
                         <Badge className="mb-6">
                             ⭐ #1 SEO Backlink Agency
                         </Badge>
-                        
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-[var(--color-text-dark)] mb-6">
-                            Build Powerful Backlinks That <span className="text-[var(--color-accent)]">Dominate</span> Search
+
+                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-[var(--color-heading)] mb-6">
+                            Build Powerful Backlinks That <span className="text-[var(--color-button)]">Dominate</span> Search
                         </h1>
 
                         <p className="text-lg md:text-xl text-[var(--color-text-muted)] mb-8 leading-relaxed">
@@ -39,12 +40,12 @@ export default function Hero() {
 
                         <div className="flex flex-col sm:flex-row gap-4 mb-10">
                             <Link to="/contact">
-                                <Button variant="primary" className="w-full sm:w-auto text-lg !px-8 !py-4 rounded-xl">
+                                <Button variant="primary" className="w-full sm:w-auto text-lg !px-8 !py-4">
                                     Start Scaling Now <ArrowRight size={20} className="ml-2" />
                                 </Button>
                             </Link>
                             <Link to="/services">
-                                <Button variant="outline" className="w-full sm:w-auto text-lg !px-8 !py-4 rounded-xl">
+                                <Button variant="outline" className="w-full sm:w-auto text-lg !px-8 !py-4">
                                     View Our Services
                                 </Button>
                             </Link>
@@ -52,67 +53,83 @@ export default function Hero() {
 
                         <div className="flex flex-wrap items-center gap-6 text-sm font-medium text-[var(--color-text-dark)]">
                             <div className="flex items-center gap-2">
-                                <CheckCircle size={18} className="text-[var(--color-accent)]" />
+                                <CheckCircle size={18} className="text-[var(--color-button)]" />
                                 <span>1700+ Vetted Sites</span>
                             </div>
                             <div className="flex items-center gap-2">
-                                <CheckCircle size={18} className="text-[var(--color-accent)]" />
+                                <CheckCircle size={18} className="text-[var(--color-button)]" />
                                 <span>Real Outreach</span>
                             </div>
                             <div className="flex items-center gap-2">
-                                <CheckCircle size={18} className="text-[var(--color-accent)]" />
+                                <CheckCircle size={18} className="text-[var(--color-button)]" />
                                 <span>Zero PBNs</span>
                             </div>
                         </div>
                     </motion.div>
 
-                    <motion.div 
-                        initial={{ opacity: 0, scale: 0.95, x: 20 }}
-                        animate={{ opacity: 1, scale: 1, x: 0 }}
-                        transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-                        className="relative hidden lg:block"
-                    >
-                        <div className="relative rounded-2xl shadow-2xl border border-[var(--color-border-light)] bg-white p-2">
-                            <img
-                                src="/images/dashboard.png"
-                                alt="SEO Growth Dashboard"
-                                className="w-full h-auto rounded-xl"
-                                onError={(e) => {
-                                    e.target.onerror = null;
-                                    e.target.src = "https://placehold.co/800x600/F8FAFC/071B34?text=SEO+Growth+Dashboard";
-                                }}
-                            />
-                            {/* Floating element 1 */}
-                            <motion.div 
+                    {/* Hero Image — Right Side */}
+                    <div className="relative">
+                        {/* Entrance animation wrapper */}
+                        <motion.div
+                            initial={{ opacity: 0, x: 60 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+                            className="relative"
+                        >
+                            {/* Continuous floating + hover scale wrapper */}
+                            <motion.div
                                 animate={{ y: [0, -10, 0] }}
-                                transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
-                                className="absolute -left-4 top-12 bg-white p-4 rounded-xl shadow-xl border border-[var(--color-border-light)] flex items-center gap-4"
+                                whileHover={{ scale: 1.02 }}
+                                transition={{
+                                    y: {
+                                        duration: 5,
+                                        repeat: Infinity,
+                                        ease: "easeInOut",
+                                    },
+                                    scale: {
+                                        duration: 0.3,
+                                    },
+                                }}
+                                className="relative overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white p-3 shadow-2xl"
                             >
-                                <div className="w-10 h-10 rounded-full bg-[var(--color-accent-light)] flex items-center justify-center text-[var(--color-accent)]">
-                                    🚀
-                                </div>
-                                <div>
-                                    <p className="text-xs text-[var(--color-text-muted)] font-medium">Traffic Growth</p>
-                                    <p className="text-sm font-bold text-[var(--color-text-dark)]">+145%</p>
-                                </div>
+                                <img
+                                    src={heroImage}
+                                    alt="Powerful backlinks and SEO ranking growth dashboard"
+                                    className="h-full w-full rounded-2xl object-cover min-h-[320px] md:min-h-[420px]"
+                                />
                             </motion.div>
-                            
-                            {/* Floating element 2 */}
-                            <motion.div 
-                                animate={{ y: [0, 10, 0] }}
-                                transition={{ repeat: Infinity, duration: 4, ease: "easeInOut", delay: 1 }}
-                                className="absolute -right-4 bottom-12 bg-white p-4 rounded-xl shadow-xl border border-[var(--color-border-light)] flex items-center gap-4"
-                            >
-                                <div className="w-10 h-10 rounded-full bg-[var(--color-primary)] flex items-center justify-center text-white">
-                                    ⭐
-                                </div>
-                                <div>
-                                    <p className="text-xs text-[var(--color-text-muted)] font-medium">Domain Rating</p>
-                                    <p className="text-sm font-bold text-[var(--color-text-dark)]">75+</p>
-                                </div>
-                            </motion.div>
-                        </div>
-                    </motion.div>
+                        </motion.div>
+
+                        {/* Floating element 1 — Traffic Growth */}
+                        <motion.div
+                            animate={{ y: [0, -8, 0] }}
+                            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                            className="absolute -left-4 top-12 z-20 hidden sm:flex bg-white p-4 rounded-2xl shadow-xl border border-[#E2E8F0] items-center gap-4 hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 cursor-default"
+                        >
+                            <div className="w-10 h-10 rounded-full bg-[var(--color-accent-light)] flex items-center justify-center text-[var(--color-accent)]">
+                                🚀
+                            </div>
+                            <div>
+                                <p className="text-xs text-[var(--color-text-muted)] font-medium">Traffic Growth</p>
+                                <p className="text-sm font-bold text-[var(--color-text-dark)]">+145%</p>
+                            </div>
+                        </motion.div>
+
+                        {/* Floating element 2 — Domain Rating */}
+                        <motion.div
+                            animate={{ y: [0, 8, 0] }}
+                            transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+                            className="absolute -right-4 bottom-12 z-20 hidden sm:flex bg-white p-4 rounded-2xl shadow-xl border border-[#E2E8F0] items-center gap-4 hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 cursor-default"
+                        >
+                            <div className="w-10 h-10 rounded-full bg-[var(--color-primary)] flex items-center justify-center text-white">
+                                ⭐
+                            </div>
+                            <div>
+                                <p className="text-xs text-[var(--color-text-muted)] font-medium">Domain Rating</p>
+                                <p className="text-sm font-bold text-[var(--color-text-dark)]">75+</p>
+                            </div>
+                        </motion.div>
+                    </div>
                 </div>
             </Container>
         </section>

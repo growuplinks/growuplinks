@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import Container from '../ui/Container';
 
 export const stats = [
-    { number: "1,700+", text: "Websites Prospected" },
+    { number: "3,500+", text: "Websites Prospected" },
     { number: "150+", text: "Active Clients" },
     { number: "17K+", text: "Links Built" },
     { number: "98%", text: "Success Rate" }
@@ -12,17 +12,12 @@ export const stats = [
 
 export default function Stats() {
     return (
-        <section className="py-20 bg-[var(--color-primary)] relative overflow-hidden">
-            {/* Background Decorations */}
-            <div className="absolute inset-0 z-0 opacity-10">
-                <div className="absolute top-10 left-10 w-32 h-32 bg-[var(--color-accent)] rounded-full mix-blend-screen filter blur-3xl"></div>
-                <div className="absolute bottom-10 right-10 w-48 h-48 bg-[var(--color-accent)] rounded-full mix-blend-screen filter blur-3xl"></div>
-            </div>
+        <section className="py-16 md:py-20 lg:py-24 bg-white relative overflow-hidden border-y border-[var(--color-border)]">
 
             <Container className="relative z-10">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 divide-x-0 md:divide-x divide-[var(--color-border-light)]/20">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 divide-x-0 md:divide-x divide-[var(--color-border)]">
                     {stats.map((item, index) => (
-                        <motion.div 
+                        <motion.div
                             key={index}
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -30,10 +25,11 @@ export default function Stats() {
                             transition={{ duration: 0.5, delay: index * 0.1 }}
                             className="text-center px-4"
                         >
-                            <h2 className="text-4xl md:text-5xl font-bold text-white mb-2 tracking-tight">
+                            <h2 className="text-4xl md:text-5xl font-bold text-[var(--color-heading)] mb-2 tracking-tight">
                                 {item.number}
                             </h2>
-                            <p className="text-[var(--color-accent-light)] text-sm md:text-base font-medium opacity-80 uppercase tracking-wide">
+                            <div className="w-12 h-1 bg-[var(--color-button)] mx-auto mb-4 rounded-full"></div>
+                            <p className="text-[var(--color-text-muted)] text-sm md:text-base font-medium uppercase tracking-wide">
                                 {item.text}
                             </p>
                         </motion.div>

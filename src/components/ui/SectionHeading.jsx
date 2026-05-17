@@ -10,11 +10,11 @@ const SectionHeading = ({ title, subtitle, align = 'center', className = '' }) =
     return (
         <div className={`max-w-3xl mb-12 lg:mb-16 ${alignments[align]} ${className}`}>
             {subtitle && (
-                <span className="text-[var(--color-accent)] font-semibold tracking-wider uppercase text-sm mb-3 block">
+                <span className="text-[var(--color-button)] font-semibold tracking-wider uppercase text-sm mb-3 block">
                     {subtitle}
                 </span>
             )}
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--color-text-dark)] leading-tight">
+            <h2 className="text-3xl md:text-4xl font-bold text-[var(--color-heading)] leading-tight">
                 {title}
             </h2>
         </div>

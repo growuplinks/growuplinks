@@ -2,15 +2,43 @@
 
 @import "tailwindcss";
 
-@theme {
-  --color-primary: #071B34;
-  --color-secondary: #0F2B46;
-  --color-accent: #00C875;
-  --color-accent-light: #DFFBF0;
-  --color-bg-light: #F8FAFC;
+:root {
+  --color-button: #00C853;
+  --color-heading: #002B5B;
+  --color-background: #F8FAFC;
+  --color-hover: #00E676;
+  --color-footer: #001B3A;
   --color-text-dark: #0F172A;
   --color-text-muted: #64748B;
-  --color-border-light: #E2E8F0;
+  --color-border: #E2E8F0;
+  --color-white: #FFFFFF;
+  
+  --color-primary: var(--color-heading);
+  --color-secondary: var(--color-footer);
+  --color-accent: var(--color-button);
+  --color-accent-light: #DFFBF0;
+  --color-bg-light: var(--color-background);
+  --color-border-light: var(--color-border);
+}
+
+@theme {
+  --color-button: var(--color-button);
+  --color-heading: var(--color-heading);
+  --color-background: var(--color-background);
+  --color-hover: var(--color-hover);
+  --color-footer: var(--color-footer);
+  --color-text-dark: var(--color-text-dark);
+  --color-text-muted: var(--color-text-muted);
+  --color-border: var(--color-border);
+  --color-white: var(--color-white);
+
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-accent: var(--color-accent);
+  --color-accent-light: var(--color-accent-light);
+  --color-bg-light: var(--color-bg-light);
+  --color-border-light: var(--color-border-light);
+  
   --font-sans: "Inter", sans-serif;
 }
 
@@ -18,7 +46,7 @@ body {
   margin: 0;
   padding: 0;
   font-family: "Inter", sans-serif;
-  background-color: var(--color-bg-light);
+  background-color: var(--color-background);
   color: var(--color-text-dark);
   -webkit-font-smoothing: antialiased;
 }

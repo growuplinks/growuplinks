@@ -8,14 +8,14 @@ import Button from '../ui/Button';
 
 export default function CTA() {
     return (
-        <section className="py-24 bg-white relative">
+        <section className="py-16 md:py-20 lg:py-24 bg-white relative">
             <Container>
-                <div className="relative rounded-[2rem] overflow-hidden bg-[var(--color-primary)]">
+                <div className="relative rounded-[2rem] md:rounded-[3rem] overflow-hidden bg-gradient-to-r from-[var(--color-footer)] via-[var(--color-heading)] to-[var(--color-footer)] shadow-xl">
                     {/* Background Gradients */}
                     <div className="absolute top-0 right-0 w-full h-full overflow-hidden pointer-events-none">
-                        <div className="absolute -top-[50%] -right-[10%] w-[80%] h-[150%] bg-[var(--color-secondary)] rotate-12 origin-top-right"></div>
-                        <div className="absolute top-[20%] right-[10%] w-64 h-64 bg-[var(--color-accent)] rounded-full mix-blend-screen filter blur-[100px] opacity-40"></div>
-                        <div className="absolute bottom-[-10%] left-[10%] w-64 h-64 bg-blue-500 rounded-full mix-blend-screen filter blur-[100px] opacity-30"></div>
+                        <div className="absolute -top-[50%] -right-[10%] w-[80%] h-[150%] bg-[var(--color-footer)] rotate-12 origin-top-right"></div>
+                        <div className="absolute top-[20%] right-[10%] w-64 h-64 bg-[var(--color-button)] rounded-full mix-blend-screen filter blur-[100px] opacity-40"></div>
+                        <div className="absolute bottom-[-10%] left-[10%] w-64 h-64 bg-[var(--color-button)] rounded-full mix-blend-screen filter blur-[100px] opacity-20"></div>
                     </div>
 
                     <div className="relative z-10 px-8 py-16 md:py-24 md:px-16 text-center max-w-4xl mx-auto">
@@ -47,12 +47,12 @@ export default function CTA() {
                             className="flex flex-col sm:flex-row gap-4 justify-center"
                         >
                             <Link to="/contact">
-                                <Button variant="accent" className="w-full sm:w-auto text-lg !px-10 !py-4 rounded-xl text-[var(--color-primary)] font-bold">
+                                <Button variant="primary" className="w-full sm:w-auto text-lg !px-10 !py-4 rounded-xl font-bold">
                                     Get Started Today <ArrowRight size={20} className="ml-2" />
                                 </Button>
                             </Link>
                             <Link to="/services">
-                                <Button variant="outline" className="w-full sm:w-auto text-lg !px-10 !py-4 rounded-xl !bg-transparent !border-white/30 !text-white hover:!bg-white/10 hover:!border-white">
+                                <Button variant="outline" className="w-full sm:w-auto text-lg !px-10 !py-4 rounded-xl !bg-transparent !border-white/30 !text-white hover:!bg-[var(--color-button)] hover:!border-[var(--color-button)] transition-all duration-300">
                                     View Pricing
                                 </Button>
                             </Link>
